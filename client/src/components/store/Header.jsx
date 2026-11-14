@@ -1,5 +1,6 @@
 import { NavLink, Link } from "react-router-dom";
 import { Search, Heart, ShoppingBag } from "lucide-react";
+import { useCart } from "../../context/CartContext";
 
 const links = [
   { to: "/", label: "Home", end: true },
@@ -10,6 +11,8 @@ const links = [
 ];
 
 function Header() {
+  const { itemCount, openCart } = useCart();
+
   return (
     <header>
       <div className="bg-blush-soft py-2 text-center text-xs">
@@ -41,11 +44,24 @@ function Header() {
             <button className="flex h-9 w-9 items-center justify-center rounded-full border border-line">
               <Search size={16} />
             </button>
+
             <button className="flex h-9 w-9 items-center justify-center rounded-full border border-line">
               <Heart size={16} />
             </button>
-            <button className="flex h-9 w-9 items-center justify-center rounded-full bg-blush">
+
+            {/* Shopping bag with cart count */}
+            <button
+              onClick={openCart}
+              aria-label="Open cart"
+              className="relative flex h-9 w-9 items-center justify-center rounded-full bg-blush"
+            >
               <ShoppingBag size={16} />
+
+              {itemCount > 0 && (
+                <span className="absolute -top-1 -right-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-ink px-1 text-[10px] font-semibold text-white">
+                  {itemCount}
+                </span>
+              )}
             </button>
           </div>
         </div>
