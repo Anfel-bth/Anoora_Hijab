@@ -3,9 +3,9 @@ import cors from "cors";
 import path from "path";
 import { fileURLToPath } from "url";
 
+import authRoutes from "./routes/authRoutes.js";
 import categoryRoutes from "./routes/categoryRoutes.js";
 import productRoutes from "./routes/productRoutes.js";
-import upload from "./middleware/upload.js";
 import { notFound, errorHandler } from "./middleware/errorHandler.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -24,17 +24,9 @@ app.get("/api/health", (req, res) => {
   res.json({ status: "ok", message: "Anóora API is running" });
 });
 
+app.use("/api/auth", authRoutes);
 app.use("/api/categories", categoryRoutes);
 app.use("/api/products", productRoutes);
-
-// TEMPORARY: lets us test uploads before admin login exists.
-// It is UNPROTECTED, so we delete it in Step 11.
-app.post("/api/upload-test", upload.single("image"), (req, res) => {
-  if (!req.file) {
-    return res.status(400).json({ message: "No image received" });
-  }
-  res.json({ url: `/uploads/${req.file.filename}`, size: req.file.size });
-});
 
 // Must come after all routes
 app.use(notFound);
