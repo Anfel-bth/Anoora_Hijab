@@ -1,7 +1,7 @@
 import express from "express";
 import cors from "cors";
 
-import pool from "./config/db.js";
+import categoryRoutes from "./routes/categoryRoutes.js";
 import { notFound, errorHandler } from "./middleware/errorHandler.js";
 
 const app = express();
@@ -15,17 +15,7 @@ app.get("/api/health", (req, res) => {
   res.json({ status: "ok", message: "Anóora API is running" });
 });
 
-// TEMPORARY: proves the database connection works (we remove it later)
-app.get("/api/db-test", async (req, res, next) => {
-  try {
-    const result = await pool.query(
-      "SELECT NOW() AS server_time, current_database() AS database",
-    );
-    res.json({ status: "ok", ...result.rows[0] });
-  } catch (err) {
-    next(err);
-  }
-});
+app.use("/api/categories", categoryRoutes);
 
 // Must come after all routes
 app.use(notFound);
