@@ -29,3 +29,29 @@ export async function saveCategory(id, formData) {
 export async function deleteCategory(id) {
   await api.delete(`/categories/${id}`);
 }
+
+// ---- Products ----
+
+// params: { search, category, status }
+export async function fetchAdminProducts(params = {}) {
+  const { data } = await api.get("/products/admin/all", { params });
+  return data;
+}
+
+export async function fetchAdminProduct(id) {
+  const { data } = await api.get(`/products/admin/${id}`);
+  return data;
+}
+
+// id = null creates a product, a number updates it
+export async function saveProduct(id, formData) {
+  const request = id
+    ? api.put(`/products/${id}`, formData)
+    : api.post("/products", formData);
+  const { data } = await request;
+  return data;
+}
+
+export async function deleteProduct(id) {
+  await api.delete(`/products/${id}`);
+}

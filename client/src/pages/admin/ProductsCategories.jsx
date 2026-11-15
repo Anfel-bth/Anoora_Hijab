@@ -1,5 +1,6 @@
 import { useSearchParams } from "react-router-dom";
 import CategoriesTab from "../../components/admin/CategoriesTab";
+import ProductsTab from "../../components/admin/ProductsTab";
 
 const tabs = [
   { id: "products", label: "Products" },
@@ -17,6 +18,7 @@ function ProductsCategories() {
       <p className="text-xs text-muted">
         Admin / Products & Categories / {tabLabel}
       </p>
+
       <h1 className="mt-1 font-display text-5xl">Products & Categories</h1>
 
       <div className="mt-6 mb-6 flex gap-8 border-b border-line">
@@ -37,13 +39,7 @@ function ProductsCategories() {
         ))}
       </div>
 
-      {tab === "categories" ? (
-        <CategoriesTab />
-      ) : (
-        <p className="py-16 text-center text-muted">
-          The Products tab will be built in Step 15d.
-        </p>
-      )}
+      {tab === "categories" ? <CategoriesTab /> : <ProductsTab />}
     </div>
   );
 }
