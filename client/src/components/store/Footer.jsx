@@ -1,6 +1,28 @@
-import { Link } from "react-router-dom";
+import { useRef } from "react";
+import { Link, useNavigate } from "react-router-dom";
 
 function Footer() {
+  const navigate = useNavigate();
+
+  // A ref keeps the click counter between renders without causing re-renders
+  const clicks = useRef({ count: 0, timer: null });
+
+  function handleSecretClick() {
+    const c = clicks.current;
+    c.count += 1;
+    clearTimeout(c.timer);
+
+    if (c.count >= 5) {
+      c.count = 0;
+      navigate("/admin/login");
+      return;
+    }
+    // Reset the counter if the clicks stop for 2 seconds
+    c.timer = setTimeout(() => {
+      c.count = 0;
+    }, 2000);
+  }
+
   return (
     <footer className="mt-16 bg-canvas">
       <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-6 py-8 md:flex-row">
@@ -16,7 +38,13 @@ function Footer() {
         </div>
 
         <p className="text-sm text-muted">
-          © Anóora ·{" "}
+          <span
+            onClick={handleSecretClick}
+            className="cursor-default select-none"
+          >
+            ©
+          </span>{" "}
+          Anóora ·{" "}
           <Link to="/shop" className="hover:text-berry">
             Shop
           </Link>{" "}
