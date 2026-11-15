@@ -19,5 +19,7 @@ export function errorHandler(err, req, res, next) {
   const status = err.status || 500;
   res.status(status).json({
     message: err.message || "Something went wrong on the server",
+    // Optional per-field messages, used by the checkout form
+    ...(err.errors && { errors: err.errors }),
   });
 }
