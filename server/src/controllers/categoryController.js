@@ -1,25 +1,23 @@
-import pool from "../config/db.js";
+import { Router } from "express";
+import {
+  getCategories,
+  getAdminCategories,
+  createCategory,
+  updateCategory,
+  deleteCategory,
+} from "../controllers/categoryController.js";
+import { requireAdmin } from "../middleware/auth.js";
+import upload from "../middleware/upload.js";
 
-// GET /api/categories
-// Active categories, each with the number of active products inside
-export async function getCategories(req, res, next) {
-  try {
-    const { rows } = await pool.query(`
-      SELECT
-        c.id,
-        c.name,
-        c.slug,
-        c.description,
-        c.image_url,
-        COUNT(p.id) FILTER (WHERE p.status = 'active')::int AS product_count
-      FROM categories c
-      LEFT JOIN products p ON p.category_id = c.id
-      WHERE c.is_active = TRUE
-      GROUP BY c.id
-      ORDER BY c.id
-    `);
-    res.json(rows);
-  } catch (err) {
-    next(err);
-  }
-}
+const router = Router();
+
+// Public
+router.get("/", getCategories);
+
+// Admin only. requireAdmin runs BEFORE upload, so strangers can't upload files.
+router.get("/admin/all", requireAdmin, getAdminCategories);
+router.post("/", requireAdmin, upload.single("image"), createCategory);
+router.put("/:id", requireAdmin, upload.single("image"), updateCategory);
+router.delete("/:id", requireAdmin, deleteCategory);
+
+export default router;
