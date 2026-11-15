@@ -10,6 +10,7 @@ import Shop from "./pages/store/Shop";
 import Product from "./pages/store/Product";
 import Checkout from "./pages/store/Checkout";
 import AdminLogin from "./pages/admin/Login";
+import ProductsCategories from "./pages/admin/ProductsCategories";
 
 function App() {
   return (
@@ -47,10 +48,9 @@ function App() {
                   index
                   element={<PlaceholderPage title="Overview & Analytics" />}
                 />
-                <Route
-                  path="products"
-                  element={<PlaceholderPage title="Products & Categories" />}
-                />
+
+                <Route path="products" element={<ProductsCategories />} />
+
                 <Route
                   path="orders/new"
                   element={<PlaceholderPage title="New orders" />}
