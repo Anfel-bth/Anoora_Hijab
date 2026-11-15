@@ -1,6 +1,13 @@
 import { Router } from "express";
 import rateLimit from "express-rate-limit";
-import { createOrder } from "../controllers/orderController.js";
+import {
+  createOrder,
+  getAdminOrders,
+  getAdminOrderStats,
+  confirmOrder,
+  cancelOrder,
+} from "../controllers/orderController.js";
+import { requireAdmin } from "../middleware/auth.js";
 
 const router = Router();
 
@@ -15,6 +22,13 @@ const orderLimiter = rateLimit({
   },
 });
 
+// Public: a customer placing an order
 router.post("/", orderLimiter, createOrder);
+
+// Admin only
+router.get("/admin/all", requireAdmin, getAdminOrders);
+router.get("/admin/stats", requireAdmin, getAdminOrderStats);
+router.patch("/:id/confirm", requireAdmin, confirmOrder);
+router.patch("/:id/cancel", requireAdmin, cancelOrder);
 
 export default router;
