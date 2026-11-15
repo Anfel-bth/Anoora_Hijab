@@ -5,6 +5,7 @@ import PlaceholderPage from "./components/ui/PlaceholderPage";
 import Home from "./pages/store/Home";
 import Shop from "./pages/store/Shop";
 import Product from "./pages/store/Product";
+import Checkout from "./pages/store/Checkout";
 import { CartProvider } from "./context/CartContext";
 
 function App() {
@@ -17,14 +18,14 @@ function App() {
             <Route path="/" element={<Home />} />
             <Route path="/shop" element={<Shop />} />
             <Route path="/product/:slug" element={<Product />} />
+
             <Route
               path="/categories"
               element={<PlaceholderPage title="Categories" />}
             />
-            <Route
-              path="/checkout"
-              element={<PlaceholderPage title="Checkout" />}
-            />
+
+            <Route path="/checkout" element={<Checkout />} />
+
             <Route path="/about" element={<PlaceholderPage title="About" />} />
             <Route
               path="/contact"

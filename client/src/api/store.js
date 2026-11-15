@@ -15,3 +15,14 @@ export async function fetchProduct(slug) {
   const { data } = await api.get(`/products/${slug}`);
   return data;
 }
+
+// { freeDeliveryThreshold, wilayas: [{ code, name, home_fee, desk_fee }] }
+export async function fetchDelivery() {
+  const { data } = await api.get("/delivery");
+  return data;
+}
+
+export async function createOrder(order) {
+  const { data } = await api.post("/orders", order);
+  return data; // { reference, status, subtotal, deliveryFee, total }
+}
