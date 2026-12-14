@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+@theme {
+  /* Fonts */
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+
+  /* Text */
+  --color-ink: #2b2528;
+  --color-muted: #6b6266;
+
+  /* Brand pinks */
+  --color-blush: #e8a0a8;        /* main buttons, cart icon */
+  --color-blush-deep: #ebc9cd;   /* hero image panel */
+  --color-blush-soft: #f6e3e5;   /* cards, badges */
+  --color-canvas: #faf3f2;       /* page tint, footer, admin background */
+
+  /* Pastel card colors */
+  --color-cream: #f3e8d8;
+  --color-sage: #e3ede3;
+  --color-lavender: #ebe3f1;
+
+  /* Accents */
+  --color-berry: #b84a5e;        /* prices, links */
+  --color-wine: #8b2a3a;         /* admin button text, active menu */
+  --color-line: #efdadd;         /* borders */
+
+  /* Color dots on product cards */
+  --color-dot-sand: #d9c4a0;
+  --color-dot-sage: #b8c9b5;
+    --color-peach: #fdebd6;
+}
+
+
+@layer base {
+  body {
+    @apply bg-white font-sans text-ink antialiased;
+  }
+}

@@ -5,13 +5,17 @@ import StoreLayout from "./layouts/StoreLayout";
 import AdminLayout from "./layouts/AdminLayout";
 import ProtectedRoute from "./components/admin/ProtectedRoute";
 import PlaceholderPage from "./components/ui/PlaceholderPage";
+
 import Home from "./pages/store/Home";
 import Shop from "./pages/store/Shop";
 import Product from "./pages/store/Product";
 import Checkout from "./pages/store/Checkout";
+
 import AdminLogin from "./pages/admin/Login";
 import ProductsCategories from "./pages/admin/ProductsCategories";
 import ProductEditor from "./pages/admin/ProductEditor";
+import Orders from "./pages/admin/Orders";
+import Overview from "./pages/admin/Overview";
 
 function App() {
   return (
@@ -49,33 +53,44 @@ function App() {
             {/* Admin dashboard (protected) */}
             <Route path="/admin" element={<ProtectedRoute />}>
               <Route element={<AdminLayout />}>
-                <Route
-                  index
-                  element={<PlaceholderPage title="Overview & Analytics" />}
-                />
+                {/* Overview & Analytics */}
+                <Route index element={<Overview />} />
 
                 {/* Products & Categories */}
                 <Route path="products" element={<ProductsCategories />} />
 
                 {/* Product form routes */}
                 <Route path="products/new" element={<ProductEditor />} />
-
                 <Route path="products/:id/edit" element={<ProductEditor />} />
 
                 {/* Orders */}
                 <Route
                   path="orders/new"
-                  element={<PlaceholderPage title="New orders" />}
+                  element={
+                    <Orders key="pending" status="pending" title="New orders" />
+                  }
                 />
 
                 <Route
                   path="orders/confirmed"
-                  element={<PlaceholderPage title="Confirmed orders" />}
+                  element={
+                    <Orders
+                      key="confirmed"
+                      status="confirmed"
+                      title="Confirmed orders"
+                    />
+                  }
                 />
 
                 <Route
                   path="orders/cancelled"
-                  element={<PlaceholderPage title="Cancelled orders" />}
+                  element={
+                    <Orders
+                      key="cancelled"
+                      status="cancelled"
+                      title="Cancelled orders"
+                    />
+                  }
                 />
 
                 {/* Settings */}
